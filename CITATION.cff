@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use these scripts, please cite them as below. If you use the dataset itself, please cite the dataset (preferred citation)."
+title: "cmip6-downscaling-bhutan: R workflow for a 250 m CMIP6 downscaled climate dataset for Bhutan"
+type: software
+authors:
+  - family-names: Dorji
+    given-names: Sangay
+    orcid: "https://orcid.org/0000-0002-8244-6828"
+repository-code: "https://github.com/sdorjibtn/cmip6-downscaling-bhutan"
+license: MIT
+keywords:
+  - CMIP6
+  - climate downscaling
+  - delta method
+  - bioclimatic variables
+  - Bhutan
+  - R
+preferred-citation:
+  type: dataset
+  title: "High-resolution (250 m) historical and future climate dataset for Bhutan downscaled from 16 CMIP6 general circulation models"
+  version: "1.0"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.20469379"
+  url: "https://doi.org/10.5281/zenodo.20469379"
+  authors:
+    - family-names: Dorji
+      given-names: Sangay
+      orcid: "https://orcid.org/0000-0002-8244-6828"
+    - family-names: Stewart
+      given-names: Stephen
+    - family-names: Bajwa
+      given-names: Ali
+    - family-names: Shabbir
+      given-names: Asad
+    - family-names: Abdul Aziz
+      given-names: Ammar
+    - family-names: Adkins
+      given-names: Steve
+references:
+  - type: dataset
+    title: "BhutanBioClims: High-resolution (250 m) historical and projected (CMIP6) bioclimatic variables for Bhutan"
+    version: "3"
+    year: 2024
+    publisher:
+      name: CSIRO
+    doi: "10.25919/ygtk-8r95"
+    url: "https://doi.org/10.25919/ygtk-8r95"
+    authors:
+      - family-names: Dorji
+        given-names: Sangay
+        orcid: "https://orcid.org/0000-0002-8244-6828"
+      - family-names: Stewart
+        given-names: Stephen
+      - family-names: Bajwa
+        given-names: Ali
+      - family-names: Aziz
+        given-names: Ammar
+      - family-names: Shabbir
+        given-names: Asad
+      - family-names: Adkins
+        given-names: Steve
