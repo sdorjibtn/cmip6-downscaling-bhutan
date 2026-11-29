@@ -78,11 +78,11 @@ bioclim/
 These are generated for each model, scenario, and time period.
 
 ## Methods (Summary)
-- Daily CMIP6 data were aggregated to monthly values  
-- Historical climatologies were computed for each model  
-- Change factors were calculated (multiplicative for precipitation and appropriate scaling for temperature and related variables)  
-- Change factors were applied to observation-based climatology  
-- Outputs were downscaled to 250 m resolution  
+- Daily CMIP6 data were aggregated to monthly values
+- Historical (1980–2014) climatologies were computed for each model at its native resolution
+- Monthly anomalies (change factors) were calculated relative to the historical GCM climatology: multiplicative for precipitation, additive for temperature variables
+- Anomalies were interpolated from the native GCM resolution to the 250 m observational grid
+- Interpolated anomalies were combined with high-resolution observation-based monthly climatology, preserving the temporal variability of the original GCM simulations
 
 ## Vapour Pressure (Important Note)
 Vapour pressure is available for one GCM (NorESM2-LM), as it was the only model with complete specific humidity (huss) and surface pressure (ps) data across all scenarios. This variable was generated to support derivation of relative humidity and related applications.
@@ -111,7 +111,7 @@ Dorji, S., Stewart, S., Bajwa, A., Shabbir, A., Abdul Aziz, A., & Adkins, S. (20
 
 If you use bioclimatic variables, please cite:
 
-Dorji, Sangay; Stewart, Stephen; Bajwa, Ali; Aziz, Ammar; Shabbir, Asad; & Adkins, Steve (2024): BhutanBioClims: High-resolution (250 m) historical and projected (CMIP6) bioclimatic variables for Bhutan. v3. CSIRO. Data Collection. https://doi.org/10.25919/ygtk-8r95
+Dorji, Sangay; Stewart, Stephen; Bajwa, Ali; Abdul Aziz, Ammar; Shabbir, Asad; & Adkins, Steve (2024): BhutanBioClims: High-resolution (250 m) historical and projected (CMIP6) bioclimatic variables for Bhutan. v3. CSIRO. Data Collection. https://doi.org/10.25919/ygtk-8r95
 
 ---
 
