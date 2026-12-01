@@ -117,7 +117,7 @@ pr_floor <- 0.1
 # =============================================================================
 
 # Recommended:
-#   Sys.setenv(CLIM_ROOT = "C:/Users/dorji/Documents/Climate_downscaling/Downscaling")
+#   Sys.setenv(CLIM_ROOT = "C:/path/to/Climate_downscaling/Downscaling")
 #
 # If CLIM_ROOT is not set, the current working directory is used.
 

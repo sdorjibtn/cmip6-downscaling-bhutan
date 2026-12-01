@@ -1,120 +1,76 @@
 # Bhutan CMIP6 climate downscaling
 
-This repository contains scripts used to generate a high-resolution (250 m) climate dataset for Bhutan based on 16 CMIP6 general circulation models (GCMs).
+This repository contains the scripts used to generate a high-resolution (250 m) monthly climate dataset for Bhutan from 16 CMIP6 general circulation models (GCMs).
+
+- **Version 1:** the scripts in the repository root, unchanged except for one example path in a comment of `delta_downscaling.R`.
+- **Version 2:** the revised dataset, in [`revision/`](revision/README.md).
 
 ## Overview
 
-The dataset includes monthly climate variables for historical (1980–2014) and future (2015–2100) periods under four CMIP6 shared socio-economic pathways (SSPs): SSP1–2.6, SSP2–4.5, SSP3–7.0, and SSP5–8.5. Downscaling was performed using a modified delta (change factor) approach in which monthly anomalies were calculated relative to the historical GCM climatology at the native model resolution and subsequently interpolated to the 250 m observational grid. Multiplicative anomalies were applied for precipitation, while additive anomalies were applied for temperature variables. The interpolated anomalies were then combined with high-resolution observation-based monthly climatology to reconstruct spatially refined monthly climate fields while preserving the temporal variability of the original GCM simulations.
+The dataset provides monthly climate variables for the historical period (1980–2014) and the future (2015–2100). The future covers four CMIP6 shared socio-economic pathways: SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5.
+
+Downscaling uses a modified delta (change-factor) approach:
+1. Monthly anomalies are calculated at native GCM resolution, relative to the GCM's own 1986–2014 climatology. Precipitation anomalies are multiplicative (ratio); temperature anomalies are additive.
+2. The anomalies are interpolated bilinearly to the 250 m grid (EPSG:5266).
+3. They are applied to observation-based monthly normals for 1986–2015. This reconstructs spatially detailed monthly fields that keep the temporal variability of the GCM simulations.
 
 ## Variables
 
-### Primary variables
-- Precipitation (pr)
-- Minimum temperature (tasmin)
-- Maximum temperature (tasmax)
-- Vapour pressure (vp)
+- **Primary:** precipitation (pr), maximum temperature (tasmax), minimum temperature (tasmin) and vapour pressure (vp), for all 16 GCMs.
+- **Derived:** monthly climatologies, and bioclimatic variables BIO1–BIO19 for 1980–2014, 2021–2040, 2041–2060, 2061–2080 and 2081–2100.
 
-### Derived variables
-- Bioclimatic variables (bio1–bio19)
+Vapour pressure is downscaled from CMIP6 monthly near-surface specific humidity (huss). The change factor q / q_ref is applied to observed vapour-pressure normals.
 
-Vapour pressure was derived from CMIP6 specific humidity (huss) and surface pressure (ps), aggregated to monthly means, and subsequently downscaled to 250 m resolution. It is included to support derivation of humidity-related variables (e.g., relative humidity) required for process-based models such as CLIMEX.
+## What changed in version 2
 
-## Data Structure
+- One documented CMIP6 ensemble member per GCM, listed in `revision/config/member_selection_manifest.csv`. Five GCMs were downscaled again with the selected member: BCC-CSM2-MR, CNRM-CM6-1, CNRM-ESM2-1, INM-CM5-0 and IPSL-CM6A-LR.
+- Vapour pressure for all 16 GCMs.
+- A temperature consistency constraint: tasmax − tasmin ≥ 0.2 °C.
+- Defined climatology and bioclimatic periods.
+- Monthly files encoded as 16-bit integers, with scale, offset, unit and NoData stored in the file metadata.
 
-### 1. Monthly climate variables
-The primary variables (pr, tasmin, tasmax, vp) are organised as:
+Details and the run order are in [`revision/README.md`](revision/README.md).
 
-```
-variable/
-  experiment/
-    model/
-```
+## Data structure
 
-Example:
+Monthly files are organised as `<variable>/<experiment>/<model>/` and named `<variable>_<model>_<experiment>_<period>_<year>.tif`, for example `pr/ssp126/ACCESS-CM2/pr_ACCESS-CM2_ssp126_2015-2100_2015.tif`. Each GeoTIFF holds the 12 monthly values of one year.
 
-```
-pr/
-  ssp126/
-    ACCESS-CM2/
-```
+In version 2 the monthly files are INT16:
 
-Each file contains monthly data for a single year:
+| Variable | Scale | Unit |
+|---|---|---|
+| pr | 1 | mm/month |
+| tasmax, tasmin | 0.1 | °C |
+| vp | 0.1 | hPa |
 
-```
-<variable>_<model>_<experiment>_<period>_<year>.tif
-```
+Decoded value = stored value × scale. NoData is −32768. Some software applies the stored scale automatically, so check one file and do not apply it twice.
 
-Example:
-
-```
-pr_ACCESS-CM2_ssp126_2015-2100_2015.tif
-```
-
-Each GeoTIFF file contains 12 layers corresponding to monthly values.
-
-### 2. Bioclimatic variables
-Bioclimatic variables (bio1–bio19) are provided as derived products.
-
-**Historical:**
-
-```
-bioclim/
-  historical/
-    <model>/
-      bio1.tif ... bio19.tif
-```
-
-**Future:**
-
-```
-bioclim/
-  future/
-    <scenario>/
-      <period>/
-        <model>/
-          bio1.tif ... bio19.tif
-```
-
-These are generated for each model, scenario, and time period.
-
-## Methods (Summary)
-- Daily CMIP6 data were aggregated to monthly values
-- Historical (1980–2014) climatologies were computed for each model at its native resolution
-- Monthly anomalies (change factors) were calculated relative to the historical GCM climatology: multiplicative for precipitation, additive for temperature variables
-- Anomalies were interpolated from the native GCM resolution to the 250 m observational grid
-- Interpolated anomalies were combined with high-resolution observation-based monthly climatology, preserving the temporal variability of the original GCM simulations
-
-## Vapour Pressure (Important Note)
-Vapour pressure is available for one GCM (NorESM2-LM), as it was the only model with complete specific humidity (huss) and surface pressure (ps) data across all scenarios. This variable was generated to support derivation of relative humidity and related applications.
+Bioclimatic variables are stored as:
+- `bioclim/historical/<model>/bio1.tif … bio19.tif`
+- `bioclim/future/<scenario>/<period>/<model>/bio1.tif … bio19.tif`
 
 ## Requirements
-The scripts use the following R packages:
 
-- terra
-- stringr
-- base R functions
+R (terra, data.table, ncdf4, jsonlite, digest; the version 1 plotting scripts also use stringr, dplyr, tidyr and ggplot2) and Python with GDAL. The versions used for version 2 are listed in `revision/README.md`. Input file paths must be adapted to your system; placeholders are marked `<...>`.
 
-## Usage
-The scripts are provided as reference implementations of the workflow used to generate the dataset.  
-Users will need to adapt file paths and input data locations to their own systems.
+## Data availability
 
-## Data Availability
-The dataset for precipitation, maximum temperature, minimum temperature, and vapour pressure is available at  
-[https://doi.org/10.5281/zenodo.20469379] while bioclimatic variables are available at [https://doi.org/10.25919/ygtk-8r95]. 
-
----
+- **Version 2:** [DOI TO BE ADDED ON DEPOSIT]
+- **Version 1:** precipitation, maximum and minimum temperature and vapour pressure at https://doi.org/10.5281/zenodo.20469379; bioclimatic variables at https://doi.org/10.25919/ygtk-8r95.
 
 ## Citation
-If you use precipitation, maximum temperature, minimum temperature, and vapour pressure dataset, please cite:
+
+**Version 2:** [CITATION TO BE ADDED ON DEPOSIT]
+
+**Version 1** (precipitation, maximum temperature, minimum temperature and vapour pressure):
 
 Dorji, S., Stewart, S., Bajwa, A., Shabbir, A., Abdul Aziz, A., & Adkins, S. (2026). High-resolution (250 m) historical and future climate dataset for Bhutan downscaled from 16 CMIP6 general circulation models (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20469379
 
-If you use bioclimatic variables, please cite:
+**Bioclimatic variables:**
 
 Dorji, Sangay; Stewart, Stephen; Bajwa, Ali; Abdul Aziz, Ammar; Shabbir, Asad; & Adkins, Steve (2024): BhutanBioClims: High-resolution (250 m) historical and projected (CMIP6) bioclimatic variables for Bhutan. v3. CSIRO. Data Collection. https://doi.org/10.25919/ygtk-8r95
 
----
-
 ## Contact
+
 Sangay Dorji
 Email: [dorjismo@gmail.com]
