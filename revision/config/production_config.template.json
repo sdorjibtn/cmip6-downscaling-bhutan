@@ -1,0 +1,58 @@
+{
+  "candidate_version": "0.3.0",
+  "status": "Production configuration of the revised dataset (v2). Replace every <...> placeholder before running; see revision/README.md.",
+  "code_dir": "<REPO>/revision",
+  "revision_root": "<OUTPUT_ROOT>",
+  "frozen_manifest": "<REPO>/revision/config/member_selection_manifest.csv",
+  "frozen_manifest_sha256": "bc11d8181b7b7621e5997334768bc4a365428961aeb73bcf2bbccd79ff6116fb",
+  "reuse_checksum_baselines": {
+    "pr": "<REPO>/revision/config/reuse_baselines/reuse_baseline_pr_sha256.csv",
+    "tasmax": "<REPO>/revision/config/reuse_baselines/reuse_baseline_tasmax_sha256.csv",
+    "tasmin": "<REPO>/revision/config/reuse_baselines/reuse_baseline_tasmin_sha256.csv"
+  },
+  "observed_normals": {
+    "pr": "<DATA_ROOT>/data/observation/nc_files/precip_3ds_normals_19862015.nc",
+    "tasmax": "<DATA_ROOT>/data/observation/nc_files/tmax_3ds_m_normals_19862015.nc",
+    "tasmin": "<DATA_ROOT>/data/observation/nc_files/tmin_3ds_tm_normals_19862015.nc"
+  },
+  "observed_normals_crs": "EPSG:5266",
+  "existing_float_root": "<DATA_ROOT>/outputs/delta_downscaling_pr_tmax_tmin",
+  "existing_vp_float_root": "<DATA_ROOT>/outputs/delta_downscaled_vp/vp",
+  "bcc_historical_source": "amon_candidate",
+  "bcc_historical_sources": {
+    "amon_candidate": "<INPUT_ROOT>/inputs/gcm_monthly_candidate/BCC-CSM2-MR_historical_r1i1p1f1_Amon_v20181126",
+    "wp01a4": "<DATA_ROOT>/data/gcm_additional/monthly"
+  },
+  "bcc_owner_confirmed": true,
+  "protected_roots": [
+    "<DATA_ROOT>"
+  ],
+  "periods": {
+    "historical": [1980, 2014],
+    "future": [2015, 2100],
+    "reference": [1986, 2014]
+  },
+  "climatology_windows": {
+    "historical": [[1980, 2014]],
+    "future": [[2021, 2040], [2041, 2060], [2061, 2080], [2081, 2100]]
+  },
+  "pr_floor_mm": 0.1,
+  "d015": {
+    "threshold_degC": 0.2,
+    "half_separation_degC": 0.1,
+    "verification_tolerance_degC": 0.0001
+  },
+  "encoding": {
+    "pr": {"multiplier": 1, "scale": 1, "offset": 0, "unit": "mm/month", "datatype": "INT2S"},
+    "tasmax": {"multiplier": 10, "scale": 0.1, "offset": 0, "unit": "degC", "datatype": "INT2S"},
+    "tasmin": {"multiplier": 10, "scale": 0.1, "offset": 0, "unit": "degC", "datatype": "INT2S"},
+    "vp": {"multiplier": 10, "scale": 0.1, "offset": 0, "unit": "hPa", "datatype": "INT2S"},
+    "rounding": "round half away from zero of the exact float64 product, for all four variables",
+    "nodata": -32768
+  },
+  "float_gdal_options": ["COMPRESS=DEFLATE", "ZLEVEL=6"],
+  "qgis_python": "<PYTHON_WITH_GDAL>",
+  "production_bioclim_script": "<REPO>/revision/R/bioclims_production.R",
+  "terra_tempdir": "<OUTPUT_ROOT>/tmp_terra",
+  "terra_memfrac": 0.5
+}

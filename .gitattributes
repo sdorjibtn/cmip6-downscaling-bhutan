@@ -1,0 +1,3 @@
+# Keep checksum-verified tables byte-identical on every platform (the code checks the SHA-256 of the member manifest)
+revision/config/**/*.csv -text
+revision/config/*.csv -text
