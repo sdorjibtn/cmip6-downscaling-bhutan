@@ -55,18 +55,24 @@ R (terra, data.table, ncdf4, jsonlite, digest; the version 1 plotting scripts al
 
 ## Data availability
 
-- **Version 2:** [DOI TO BE ADDED ON DEPOSIT]
+- **Version 2:** climatologies and bioclimatic variables at https://doi.org/10.5281/zenodo.24826694; maximum and minimum temperature at https://doi.org/10.5281/zenodo.24827189; precipitation and vapour pressure at https://doi.org/10.5281/zenodo.24827328.
 - **Version 1:** precipitation, maximum and minimum temperature and vapour pressure at https://doi.org/10.5281/zenodo.20469379; bioclimatic variables at https://doi.org/10.25919/ygtk-8r95.
 
 ## Citation
 
-**Version 2:** [CITATION TO BE ADDED ON DEPOSIT]
+**Version 2** (three Zenodo records):
+
+Dorji, S., Stewart, S. B., Bajwa, A. A., Shabbir, A., Abdul Aziz, A., & Adkins, S. W. (2026). Bhutan 250 m monthly CMIP6 climate dataset, version 2: Maximum and minimum temperature (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24827189
+
+Dorji, S., Stewart, S. B., Bajwa, A. A., Shabbir, A., Abdul Aziz, A., & Adkins, S. W. (2026). Bhutan 250 m monthly CMIP6 climate dataset, version 2: Precipitation and vapour pressure (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24827328
+
+Dorji, S., Stewart, S. B., Bajwa, A. A., Shabbir, A., Abdul Aziz, A., & Adkins, S. W. (2026). Bhutan 250 m monthly CMIP6 climate dataset, version 2: Climatologies and bioclimatic variables (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24826694
 
 **Version 1** (precipitation, maximum temperature, minimum temperature and vapour pressure):
 
 Dorji, S., Stewart, S., Bajwa, A., Shabbir, A., Abdul Aziz, A., & Adkins, S. (2026). High-resolution (250 m) historical and future climate dataset for Bhutan downscaled from 16 CMIP6 general circulation models (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20469379
 
-**Bioclimatic variables:**
+**Version 1, bioclimatic variables:**
 
 Dorji, Sangay; Stewart, Stephen; Bajwa, Ali; Abdul Aziz, Ammar; Shabbir, Asad; & Adkins, Steve (2024): BhutanBioClims: High-resolution (250 m) historical and projected (CMIP6) bioclimatic variables for Bhutan. v3. CSIRO. Data Collection. https://doi.org/10.25919/ygtk-8r95
 

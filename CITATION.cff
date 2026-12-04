@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these scripts, please cite them as below. If you use the dataset itself, please cite the dataset (preferred citation)."
+message: "If you use these scripts, please cite them as below. If you use the dataset itself, please cite the dataset records listed under references (version 2 is current)."
 title: "cmip6-downscaling-bhutan: R workflow for a 250 m CMIP6 downscaled climate dataset for Bhutan"
 type: software
+version: "2.0"
+date-released: "2026-12-05"
 authors:
   - family-names: Dorji
     given-names: Sangay
@@ -15,30 +17,115 @@ keywords:
   - bioclimatic variables
   - Bhutan
   - R
-preferred-citation:
-  type: dataset
-  title: "High-resolution (250 m) historical and future climate dataset for Bhutan downscaled from 16 CMIP6 general circulation models"
-  version: "1.0"
-  year: 2026
-  publisher:
-    name: Zenodo
-  doi: "10.5281/zenodo.20469379"
-  url: "https://doi.org/10.5281/zenodo.20469379"
-  authors:
-    - family-names: Dorji
-      given-names: Sangay
-      orcid: "https://orcid.org/0000-0002-8244-6828"
-    - family-names: Stewart
-      given-names: Stephen
-    - family-names: Bajwa
-      given-names: Ali
-    - family-names: Shabbir
-      given-names: Asad
-    - family-names: Abdul Aziz
-      given-names: Ammar
-    - family-names: Adkins
-      given-names: Steve
 references:
+  - type: dataset
+    title: "Bhutan 250 m monthly CMIP6 climate dataset, version 2: maximum and minimum temperature"
+    version: "2.0"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.24827189"
+    url: "https://doi.org/10.5281/zenodo.24827189"
+    authors:
+      - family-names: Dorji
+        given-names: Sangay
+        orcid: "https://orcid.org/0000-0002-8244-6828"
+      - family-names: Stewart
+        given-names: Stephen Blair
+        orcid: "https://orcid.org/0000-0002-1835-6211"
+      - family-names: Bajwa
+        given-names: Ali Ahsan
+        orcid: "https://orcid.org/0000-0002-7171-3118"
+      - family-names: Shabbir
+        given-names: Asad
+        orcid: "https://orcid.org/0000-0003-4468-6019"
+      - family-names: Abdul Aziz
+        given-names: Ammar
+        orcid: "https://orcid.org/0000-0003-3470-2062"
+      - family-names: Adkins
+        given-names: Stephen William
+        orcid: "https://orcid.org/0000-0001-6359-7623"
+  - type: dataset
+    title: "Bhutan 250 m monthly CMIP6 climate dataset, version 2: precipitation and vapour pressure"
+    version: "2.0"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.24827328"
+    url: "https://doi.org/10.5281/zenodo.24827328"
+    authors:
+      - family-names: Dorji
+        given-names: Sangay
+        orcid: "https://orcid.org/0000-0002-8244-6828"
+      - family-names: Stewart
+        given-names: Stephen Blair
+        orcid: "https://orcid.org/0000-0002-1835-6211"
+      - family-names: Bajwa
+        given-names: Ali Ahsan
+        orcid: "https://orcid.org/0000-0002-7171-3118"
+      - family-names: Shabbir
+        given-names: Asad
+        orcid: "https://orcid.org/0000-0003-4468-6019"
+      - family-names: Abdul Aziz
+        given-names: Ammar
+        orcid: "https://orcid.org/0000-0003-3470-2062"
+      - family-names: Adkins
+        given-names: Stephen William
+        orcid: "https://orcid.org/0000-0001-6359-7623"
+  - type: dataset
+    title: "Bhutan 250 m monthly CMIP6 climate dataset, version 2: climatologies and bioclimatic variables"
+    version: "2.0"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.24826694"
+    url: "https://doi.org/10.5281/zenodo.24826694"
+    authors:
+      - family-names: Dorji
+        given-names: Sangay
+        orcid: "https://orcid.org/0000-0002-8244-6828"
+      - family-names: Stewart
+        given-names: Stephen Blair
+        orcid: "https://orcid.org/0000-0002-1835-6211"
+      - family-names: Bajwa
+        given-names: Ali Ahsan
+        orcid: "https://orcid.org/0000-0002-7171-3118"
+      - family-names: Shabbir
+        given-names: Asad
+        orcid: "https://orcid.org/0000-0003-4468-6019"
+      - family-names: Abdul Aziz
+        given-names: Ammar
+        orcid: "https://orcid.org/0000-0003-3470-2062"
+      - family-names: Adkins
+        given-names: Stephen William
+        orcid: "https://orcid.org/0000-0001-6359-7623"
+  - type: dataset
+    title: "High-resolution (250 m) historical and future climate dataset for Bhutan downscaled from 16 CMIP6 general circulation models"
+    version: "1.0"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.20469379"
+    url: "https://doi.org/10.5281/zenodo.20469379"
+    authors:
+      - family-names: Dorji
+        given-names: Sangay
+        orcid: "https://orcid.org/0000-0002-8244-6828"
+      - family-names: Stewart
+        given-names: Stephen Blair
+        orcid: "https://orcid.org/0000-0002-1835-6211"
+      - family-names: Bajwa
+        given-names: Ali Ahsan
+        orcid: "https://orcid.org/0000-0002-7171-3118"
+      - family-names: Shabbir
+        given-names: Asad
+        orcid: "https://orcid.org/0000-0003-4468-6019"
+      - family-names: Abdul Aziz
+        given-names: Ammar
+        orcid: "https://orcid.org/0000-0003-3470-2062"
+      - family-names: Adkins
+        given-names: Stephen William
+        orcid: "https://orcid.org/0000-0001-6359-7623"
   - type: dataset
     title: "BhutanBioClims: High-resolution (250 m) historical and projected (CMIP6) bioclimatic variables for Bhutan"
     version: "3"
@@ -52,12 +139,17 @@ references:
         given-names: Sangay
         orcid: "https://orcid.org/0000-0002-8244-6828"
       - family-names: Stewart
-        given-names: Stephen
+        given-names: Stephen Blair
+        orcid: "https://orcid.org/0000-0002-1835-6211"
       - family-names: Bajwa
-        given-names: Ali
-      - family-names: Abdul Aziz
-        given-names: Ammar
+        given-names: Ali Ahsan
+        orcid: "https://orcid.org/0000-0002-7171-3118"
       - family-names: Shabbir
         given-names: Asad
+        orcid: "https://orcid.org/0000-0003-4468-6019"
+      - family-names: Abdul Aziz
+        given-names: Ammar
+        orcid: "https://orcid.org/0000-0003-3470-2062"
       - family-names: Adkins
-        given-names: Steve
+        given-names: Stephen William
+        orcid: "https://orcid.org/0000-0001-6359-7623"
